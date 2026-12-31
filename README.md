@@ -39,14 +39,14 @@ On Windows:
 .\mvnw.cmd clean package
 ```
 
-The build creates `target/pogodynka-1.0.5-jar-with-dependencies.jar`.
+The build creates `target/pogodynka-1.1.0-jar-with-dependencies.jar`.
 
 ## Run
 
 Launch the packaged jar:
 
 ```shell
-java -jar target/pogodynka-1.0.5-jar-with-dependencies.jar
+java -jar target/pogodynka-1.1.0-jar-with-dependencies.jar
 ```
 
 The API key is resolved in this order:
@@ -61,14 +61,14 @@ Unix:
 
 ```shell
 export WEATHER_API_KEY="YOUR_API_KEY"
-java -jar target/pogodynka-1.0.5-jar-with-dependencies.jar
+java -jar target/pogodynka-1.1.0-jar-with-dependencies.jar
 ```
 
 PowerShell:
 
 ```powershell
 $env:WEATHER_API_KEY="YOUR_API_KEY"
-java -jar target\pogodynka-1.0.5-jar-with-dependencies.jar
+java -jar target\pogodynka-1.1.0-jar-with-dependencies.jar
 ```
 
 > [!WARNING]
