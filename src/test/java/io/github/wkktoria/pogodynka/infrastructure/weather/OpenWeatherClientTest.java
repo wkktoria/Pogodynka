@@ -83,6 +83,20 @@ class OpenWeatherClientTest {
         assertThrows(MissingApiKeyException.class, () -> new OpenWeatherClient("  ", "http://localhost"));
     }
 
+    @Test
+    void throwsApiProblemOnMalformedJson() throws Exception {
+        final var client = new OpenWeatherClient("key", startServer(200, "not json", null));
+
+        assertThrows(ApiProblemException.class, () -> client.getWeather(new Location("Warsaw")));
+    }
+
+    @Test
+    void throwsApiProblemOnIncompleteResponse() throws Exception {
+        final var client = new OpenWeatherClient("key", startServer(200, "{\"name\":\"Warsaw\"}", null));
+
+        assertThrows(ApiProblemException.class, () -> client.getWeather(new Location("Warsaw")));
+    }
+
     private String startServer(final int status, final String body, final AtomicReference<String> query)
             throws IOException {
         server = HttpServer.create(new InetSocketAddress("localhost", 0), 0);

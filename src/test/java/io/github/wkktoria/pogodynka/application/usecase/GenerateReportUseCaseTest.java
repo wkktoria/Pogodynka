@@ -5,6 +5,7 @@ import io.github.wkktoria.pogodynka.application.port.out.ReportWriter;
 import io.github.wkktoria.pogodynka.application.port.out.WeatherProvider;
 import io.github.wkktoria.pogodynka.domain.Location;
 import io.github.wkktoria.pogodynka.domain.Weather;
+import io.github.wkktoria.pogodynka.domain.exception.ReportGenerationProblemException;
 import org.junit.jupiter.api.Test;
 
 import java.util.Locale;
@@ -12,6 +13,7 @@ import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class GenerateReportUseCaseTest {
     @Test
@@ -36,6 +38,19 @@ class GenerateReportUseCaseTest {
         assertEquals("WEATHER REPORT", writer.labels.get(ReportWriter.LABEL_TITLE));
         assertEquals("Location", writer.labels.get(ReportWriter.LABEL_LOCATION));
         assertEquals("Wind Speed", writer.labels.get(ReportWriter.LABEL_WIND_SPEED));
+    }
+
+    @Test
+    void propagatesWriterFailure() {
+        final Location warsaw = new Location("Warsaw");
+        final Weather weather = new Weather(warsaw, "icon", 20.0, 50, 3.0, 1000);
+        final ReportWriter failingWriter = (filePath, w, labels, locale) -> {
+            throw new ReportGenerationProblemException();
+        };
+        final var useCase = new GenerateReportUseCase(location -> weather, new FakeTranslate(), failingWriter);
+
+        assertThrows(ReportGenerationProblemException.class,
+                () -> useCase.execute("/tmp/report.pdf", warsaw));
     }
 
     private static final class FakeTranslate implements Translate {
