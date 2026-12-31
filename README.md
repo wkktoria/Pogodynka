@@ -22,7 +22,7 @@ See the sample output in [demo-report.pdf](demo-report.pdf).
 ## Requirements
 
 - [JDK 21](https://www.oracle.com/java/technologies/downloads/#jdk21) or newer
-- An [OpenWeatherMap](https://home.openweathermap.org/users/sign_up) API key
+- Your own [OpenWeatherMap](https://home.openweathermap.org/users/sign_up) API key
 - A graphical desktop environment (Swing)
 
 ## Build
@@ -43,7 +43,19 @@ The build creates `target/pogodynka-1.0.5-jar-with-dependencies.jar`.
 
 ## Run
 
-Set the `WEATHER_API_KEY` environment variable and launch the packaged jar:
+Launch the packaged jar:
+
+```shell
+java -jar target/pogodynka-1.0.5-jar-with-dependencies.jar
+```
+
+The API key is resolved in this order:
+
+1. `WEATHER_API_KEY` environment variable
+2. The key saved in the application preferences
+3. A first-run prompt; the entered key is saved and reused on later launches
+
+You can also set `WEATHER_API_KEY` explicitly before launching:
 
 Unix:
 
@@ -60,10 +72,11 @@ java -jar target\pogodynka-1.0.5-jar-with-dependencies.jar
 ```
 
 > [!WARNING]
-> The application requires `WEATHER_API_KEY` at startup and exits if it is missing or invalid.
+> `WEATHER_API_KEY` takes precedence over the stored key. The application exits if no API key is
+> provided or if the API key is invalid.
 
-The default location, selected language and other preferences are stored using the standard Java
-`Preferences` API.
+The default location, selected language, API key and other preferences are stored using the standard
+Java `Preferences` API. Use **Settings → Configure API Key** to change the saved key at runtime.
 
 ## Test
 
