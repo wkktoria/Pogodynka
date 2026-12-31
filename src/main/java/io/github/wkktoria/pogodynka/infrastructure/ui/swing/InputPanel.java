@@ -1,30 +1,29 @@
-package io.github.wkktoria.pogodynka.view;
+package io.github.wkktoria.pogodynka.infrastructure.ui.swing;
 
-import io.github.wkktoria.pogodynka.controller.ResourceController;
-import io.github.wkktoria.pogodynka.controller.WeatherController;
-import io.github.wkktoria.pogodynka.model.Weather;
+import io.github.wkktoria.pogodynka.application.port.in.TextCase;
+import io.github.wkktoria.pogodynka.application.port.in.Translate;
+import io.github.wkktoria.pogodynka.domain.Weather;
 
 import javax.swing.*;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
+import java.util.function.Function;
 
 class InputPanel extends JPanel {
-    private final WeatherController weatherController;
-    private final ResourceController resourceController;
+    private final Translate translate;
+    private final Function<String, Weather> weatherSearch;
 
     private final JTextField locationTextField = new JTextField();
     private final JButton searchButton = new JButton();
 
-    InputPanel(final WeatherController weatherController,
-               final ResourceController resourceController) {
-        this.weatherController = weatherController;
-        this.resourceController = resourceController;
+    InputPanel(final Translate translate, final Function<String, Weather> weatherSearch) {
+        this.translate = translate;
+        this.weatherSearch = weatherSearch;
 
         locationTextField.setColumns(20);
         locationTextField.addKeyListener(new KeyListener() {
             @Override
             public void keyTyped(KeyEvent e) {
-
             }
 
             @Override
@@ -36,7 +35,6 @@ class InputPanel extends JPanel {
 
             @Override
             public void keyReleased(KeyEvent e) {
-
             }
         });
 
@@ -46,32 +44,30 @@ class InputPanel extends JPanel {
         add(searchButton);
     }
 
-    JTextField getLocationTextField() {
-        return locationTextField;
+    void updateLabels() {
+        searchButton.setText(
+                translate.execute("search", TextCase.CAPITALIZED_CASE)
+        );
     }
 
-    JButton getSearchButton() {
-        return searchButton;
-    }
-
-    void searchWeather() {
+    private void searchWeather() {
         final String location = locationTextField.getText();
 
         if (location.isEmpty()) {
             return;
         }
 
-        Weather weather = weatherController.getWeather(location);
+        final Weather weather = weatherSearch.apply(location);
 
         if (weather == null) {
             JOptionPane.showMessageDialog(null,
-                    resourceController.getByKey("couldNotFindWeatherInformationFor", ResourceController.Case.SENTENCE_CASE) + " " + location + ".",
-                    resourceController.getByKey("invalidLocation", ResourceController.Case.CAPITALIZED_CASE),
+                    translate.execute("couldNotFindWeatherInformationFor", TextCase.SENTENCE_CASE)
+                            + " " + location + ".",
+                    translate.execute("invalidLocation", TextCase.CAPITALIZED_CASE),
                     JOptionPane.ERROR_MESSAGE);
             return;
         }
 
-        MainFrame.updateWeatherInfo();
         locationTextField.setText("");
     }
 }
