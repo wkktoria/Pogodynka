@@ -8,7 +8,7 @@ import java.util.prefs.Preferences;
 
 public class JavaPreferencesStore implements PreferencesStore {
     // Keep the legacy node name so existing user preferences survive the migration.
-    private static final String NODE_NAME = "io.github.wkktoria.pogodynka.service.PreferencesService";
+    static final String NODE_NAME = "io.github.wkktoria.pogodynka.service.PreferencesService";
     private static final String LOCATION_KEY = "location";
     private static final String DEFAULT_LOCATION = "Warsaw";
     private static final String LANGUAGE_KEY = "language";

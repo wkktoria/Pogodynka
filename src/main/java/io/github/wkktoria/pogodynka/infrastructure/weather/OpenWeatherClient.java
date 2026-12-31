@@ -17,42 +17,56 @@ import okhttp3.Response;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.function.Supplier;
 
 public class OpenWeatherClient implements WeatherProvider {
     private static final String API_URL = "https://api.openweathermap.org/data/2.5/weather";
     private static final String IMAGE_URL = "https://openweathermap.org/img/wn/%s.png";
 
-    private final String apiKey;
+    private final Supplier<String> apiKeySupplier;
     private final String baseUrl;
     private final OkHttpClient client;
     private final Gson gson;
 
-    public OpenWeatherClient() throws MissingApiKeyException {
-        this(System.getenv("WEATHER_API_KEY"));
+    public OpenWeatherClient(final String apiKey) throws MissingApiKeyException {
+        this(requireApiKey(apiKey), API_URL);
     }
 
-    public OpenWeatherClient(final String apiKey) throws MissingApiKeyException {
-        this(apiKey, API_URL);
+    public OpenWeatherClient(final Supplier<String> apiKeySupplier) {
+        this(apiKeySupplier, API_URL);
     }
 
     OpenWeatherClient(final String apiKey, final String baseUrl) throws MissingApiKeyException {
-        this(apiKey, baseUrl, new OkHttpClient(), new Gson());
+        this(requireApiKey(apiKey), baseUrl);
     }
 
-    OpenWeatherClient(final String apiKey, final String baseUrl, final OkHttpClient client, final Gson gson)
-            throws MissingApiKeyException {
-        if (apiKey == null || apiKey.isBlank()) {
-            throw new MissingApiKeyException("Weather API key is missing");
-        }
-        this.apiKey = apiKey;
+    OpenWeatherClient(final Supplier<String> apiKeySupplier, final String baseUrl) {
+        this(apiKeySupplier, baseUrl, new OkHttpClient(), new Gson());
+    }
+
+    OpenWeatherClient(final Supplier<String> apiKeySupplier, final String baseUrl,
+                      final OkHttpClient client, final Gson gson) {
+        this.apiKeySupplier = apiKeySupplier;
         this.baseUrl = baseUrl;
         this.client = client;
         this.gson = gson;
     }
 
+    private static Supplier<String> requireApiKey(final String apiKey) throws MissingApiKeyException {
+        if (apiKey == null || apiKey.isBlank()) {
+            throw new MissingApiKeyException("Weather API key is missing");
+        }
+        return () -> apiKey;
+    }
+
     @Override
     public Weather getWeather(final Location location)
             throws ApiProblemException, InvalidLocationException, InvalidApiKeyException {
+        final String apiKey = apiKeySupplier.get();
+        if (apiKey == null || apiKey.isBlank()) {
+            throw new InvalidApiKeyException("Provided API key is invalid");
+        }
+
         final HttpUrl url = HttpUrl.parse(baseUrl);
         if (url == null) {
             throw new ApiProblemException("Invalid weather API URL");
