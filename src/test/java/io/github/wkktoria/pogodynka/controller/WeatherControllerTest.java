@@ -1,6 +1,6 @@
 package io.github.wkktoria.pogodynka.controller;
 
-import io.github.wkktoria.pogodynka.exception.MissingApiKeyException;
+import io.github.wkktoria.pogodynka.domain.exception.MissingApiKeyException;
 import io.github.wkktoria.pogodynka.service.WeatherService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

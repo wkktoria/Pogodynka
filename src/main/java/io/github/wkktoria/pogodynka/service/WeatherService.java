@@ -2,10 +2,10 @@ package io.github.wkktoria.pogodynka.service;
 
 import com.google.gson.Gson;
 import io.github.wkktoria.pogodynka.api.WeatherApiResponse;
-import io.github.wkktoria.pogodynka.exception.ApiProblemException;
-import io.github.wkktoria.pogodynka.exception.InvalidApiKeyException;
-import io.github.wkktoria.pogodynka.exception.InvalidLocationException;
-import io.github.wkktoria.pogodynka.exception.MissingApiKeyException;
+import io.github.wkktoria.pogodynka.domain.exception.ApiProblemException;
+import io.github.wkktoria.pogodynka.domain.exception.InvalidApiKeyException;
+import io.github.wkktoria.pogodynka.domain.exception.InvalidLocationException;
+import io.github.wkktoria.pogodynka.domain.exception.MissingApiKeyException;
 import io.github.wkktoria.pogodynka.model.Weather;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;

@@ -7,8 +7,8 @@ import com.lowagie.text.pdf.PdfWriter;
 import io.github.wkktoria.pogodynka.config.LocaleConfig;
 import io.github.wkktoria.pogodynka.controller.ResourceController;
 import io.github.wkktoria.pogodynka.controller.WeatherController;
-import io.github.wkktoria.pogodynka.exception.InvalidLocationException;
-import io.github.wkktoria.pogodynka.exception.ReportGenerationProblemException;
+import io.github.wkktoria.pogodynka.domain.exception.InvalidLocationException;
+import io.github.wkktoria.pogodynka.domain.exception.ReportGenerationProblemException;
 import io.github.wkktoria.pogodynka.model.Weather;
 
 import java.io.FileOutputStream;

@@ -1,6 +1,6 @@
 package io.github.wkktoria.pogodynka.controller;
 
-import io.github.wkktoria.pogodynka.exception.InvalidLocationException;
+import io.github.wkktoria.pogodynka.domain.exception.InvalidLocationException;
 import io.github.wkktoria.pogodynka.service.PreferencesService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

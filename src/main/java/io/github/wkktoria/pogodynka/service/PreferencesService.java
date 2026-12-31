@@ -2,7 +2,7 @@ package io.github.wkktoria.pogodynka.service;
 
 import io.github.wkktoria.pogodynka.config.LocaleConfig;
 import io.github.wkktoria.pogodynka.controller.WeatherController;
-import io.github.wkktoria.pogodynka.exception.InvalidLocationException;
+import io.github.wkktoria.pogodynka.domain.exception.InvalidLocationException;
 
 import java.util.Locale;
 import java.util.Objects;

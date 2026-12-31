@@ -1,4 +1,4 @@
-package io.github.wkktoria.pogodynka.exception;
+package io.github.wkktoria.pogodynka.domain.exception;
 
 public class MissingApiKeyException extends Exception {
     public MissingApiKeyException() {

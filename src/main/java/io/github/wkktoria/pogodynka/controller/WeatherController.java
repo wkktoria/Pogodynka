@@ -1,8 +1,8 @@
 package io.github.wkktoria.pogodynka.controller;
 
-import io.github.wkktoria.pogodynka.exception.ApiProblemException;
-import io.github.wkktoria.pogodynka.exception.InvalidApiKeyException;
-import io.github.wkktoria.pogodynka.exception.InvalidLocationException;
+import io.github.wkktoria.pogodynka.domain.exception.ApiProblemException;
+import io.github.wkktoria.pogodynka.domain.exception.InvalidApiKeyException;
+import io.github.wkktoria.pogodynka.domain.exception.InvalidLocationException;
 import io.github.wkktoria.pogodynka.model.Weather;
 import io.github.wkktoria.pogodynka.service.WeatherService;
 import org.slf4j.Logger;

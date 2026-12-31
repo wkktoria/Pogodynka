@@ -2,8 +2,8 @@ package io.github.wkktoria.pogodynka.view;
 
 import io.github.wkktoria.pogodynka.controller.PreferencesController;
 import io.github.wkktoria.pogodynka.controller.ResourceController;
-import io.github.wkktoria.pogodynka.exception.InvalidLocationException;
-import io.github.wkktoria.pogodynka.exception.ReportGenerationProblemException;
+import io.github.wkktoria.pogodynka.domain.exception.InvalidLocationException;
+import io.github.wkktoria.pogodynka.domain.exception.ReportGenerationProblemException;
 import io.github.wkktoria.pogodynka.generator.ReportGenerator;
 import io.github.wkktoria.pogodynka.service.PreferencesService;
 import org.apache.commons.text.WordUtils;
