@@ -17,6 +17,7 @@ import org.slf4j.LoggerFactory;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.function.Consumer;
 
 public class MainFrame extends JFrame {
     private static final Logger LOGGER = LoggerFactory.getLogger(MainFrame.class);
@@ -26,8 +27,11 @@ public class MainFrame extends JFrame {
     private final SetDefaultLocation setDefaultLocation;
     private final SetLanguage setLanguage;
     private final GenerateReport generateReport;
+    private final Consumer<String> apiKeySetter;
     private final Toolbar toolbar;
     private final MainPanel mainPanel;
+    private final JMenu settingsMenu = new JMenu();
+    private final JMenuItem configureApiKeyItem = new JMenuItem();
 
     private Weather currentWeather;
 
@@ -37,12 +41,20 @@ public class MainFrame extends JFrame {
                      final SetDefaultLocation setDefaultLocation,
                      final SetLanguage setLanguage,
                      final GenerateReport generateReport,
+                     final Consumer<String> apiKeySetter,
                      final Weather initialWeather) {
         this.translate = translate;
         this.getWeather = getWeather;
         this.setDefaultLocation = setDefaultLocation;
         this.setLanguage = setLanguage;
         this.generateReport = generateReport;
+        this.apiKeySetter = apiKeySetter;
+
+        settingsMenu.add(configureApiKeyItem);
+        configureApiKeyItem.addActionListener(e -> configureApiKey());
+        final JMenuBar menuBar = new JMenuBar();
+        menuBar.add(settingsMenu);
+        setJMenuBar(menuBar);
 
         toolbar = new Toolbar(translate, this::changeLanguage, this::storeDefaultLocation, this::createReport);
         final LocationPanel locationPanel = new LocationPanel();
@@ -122,6 +134,19 @@ public class MainFrame extends JFrame {
         }
     }
 
+    private void configureApiKey() {
+        final String apiKey = ApiKeyPrompt.ask(this, translate);
+        if (apiKey == null) {
+            return;
+        }
+
+        apiKeySetter.accept(apiKey);
+        JOptionPane.showMessageDialog(this,
+                translate.execute("apiKeySetSuccessfully"),
+                translate.execute("configureApiKey"),
+                JOptionPane.INFORMATION_MESSAGE);
+    }
+
     private void updateWeather(final Weather weather) {
         currentWeather = weather;
         mainPanel.getLocationPanel().updateWeather(weather);
@@ -129,6 +154,8 @@ public class MainFrame extends JFrame {
     }
 
     private void updateLanguage() {
+        settingsMenu.setText(translate.execute("settings"));
+        configureApiKeyItem.setText(translate.execute("configureApiKey"));
         toolbar.updateLabels();
         mainPanel.getInfoPanel().updateLabels();
         mainPanel.getInputPanel().updateLabels();

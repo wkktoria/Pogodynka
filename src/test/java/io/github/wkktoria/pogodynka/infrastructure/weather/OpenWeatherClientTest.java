@@ -91,6 +91,29 @@ class OpenWeatherClientTest {
     }
 
     @Test
+    void usesCurrentKeyFromSupplier() throws Exception {
+        final String json = """
+                {
+                  "name": "Warsaw",
+                  "weather": [{"icon": "01d"}],
+                  "main": {"feels_like": 12.5, "humidity": 70, "pressure": 1012},
+                  "wind": {"speed": 4.2}
+                }
+                """;
+        final AtomicReference<String> query = new AtomicReference<>();
+        final String baseUrl = startServer(200, json, query);
+        final String[] key = {"first-key"};
+        final var client = new OpenWeatherClient(() -> key[0], baseUrl);
+
+        client.getWeather(new Location("Warsaw"));
+        assertTrue(query.get().contains("appid=first-key"));
+
+        key[0] = "second-key";
+        client.getWeather(new Location("Warsaw"));
+        assertTrue(query.get().contains("appid=second-key"));
+    }
+
+    @Test
     void throwsApiProblemOnIncompleteResponse() throws Exception {
         final var client = new OpenWeatherClient("key", startServer(200, "{\"name\":\"Warsaw\"}", null));
 
